@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "intelligent-context-manager"
+version = "0.1.0"
+description = "Local-first context and memory manager for LLM applications"
+requires-python = ">=3.11"
+dependencies = [
+  "fastapi>=0.115",
+  "uvicorn[standard]>=0.30",
+  "httpx>=0.27",
+  "pydantic>=2.8",
+  "numpy>=1.26",
+]
+
+[project.optional-dependencies]
+semantic = ["sentence-transformers>=3.0", "sqlite-vec>=0.1.6"]
+tokens = ["tiktoken>=0.7"]
+dev = ["pytest>=8.0", "ruff>=0.6"]
+
+[project.scripts]
+icm = "icm.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["icm*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
